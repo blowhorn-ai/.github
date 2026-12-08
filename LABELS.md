@@ -11,6 +11,7 @@ missing labels and fills empty descriptions, and never deletes or recolors.
 | `feat/*`, `plan/*` | Roadmap theme and tier | `feat/platforms`, `plan/pro-tier` |
 | `area/*` | Cross-cutting discipline | `area/ci`, `area/release`, `area/video`, `area/competitive` |
 | `os/*` | Operating-system specific | `os/windows` |
+| Unprefixed | Roadmap marker and product-area themes kept from ROADMAP.md | `roadmap`, `free-tool/tells`, `pricing-licensing`, `entitlement/permissions`, `permission` |
 | `priority/*` | Urgency, mirrors the project Priority field | `priority/high` |
 | `status/*` | A state the project Status cannot express | `status/blocked`, `status/on-hold` |
 

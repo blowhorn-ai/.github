@@ -33,7 +33,7 @@ jobs:
           existing=$(gh label list -R "$REPO" --limit 500 --json name,description)
           yq -o=json '.' labels.yml | jq -c '.[]' | while read -r l; do
             name=$(jq -r .name <<<"$l"); color=$(jq -r .color <<<"$l"); desc=$(jq -r '.description // ""' <<<"$l")
-            have=$(jq -r --arg n "$name" '.[] | select(.name|ascii_downcase == ($n|ascii_downcase)) | .description' <<<"$existing")
+            have=$(jq -r --arg n "$name" '.[] | select(.name|ascii_downcase == ($n|ascii_downcase)) | (.description // "")' <<<"$existing")
             if ! jq -e --arg n "$name" 'any(.[]; .name|ascii_downcase == ($n|ascii_downcase))' <<<"$existing" >/dev/null; then
               gh label create "$name" -R "$REPO" --color "$color" --description "$desc" && echo "created $name"
             elif [ -z "$have" ] && [ -n "$desc" ]; then
