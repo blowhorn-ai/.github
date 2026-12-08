@@ -1,0 +1,42 @@
+name: Sync labels
+
+# Applies labels.yml to every blowhorn-ai repository: creates missing labels and
+# fills missing descriptions. It never deletes a label and never changes a
+# repository's own color. Needs an org secret LABELS_TOKEN (fine-grained token or
+# GitHub App token with Issues: read and write on the repositories below).
+
+on:
+  push:
+    branches: [master]
+    paths: [labels.yml, .github/workflows/sync-labels.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    if: github.repository_owner == 'blowhorn-ai'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        repo: [blowhorn, blowhorn-site, blowhorn-mcp, tells, homebrew-tap, repo-template, .github]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply labels to blowhorn-ai/${{ matrix.repo }}
+        env:
+          GH_TOKEN: ${{ secrets.LABELS_TOKEN }}
+          REPO: blowhorn-ai/${{ matrix.repo }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then echo "::warning::LABELS_TOKEN is not set; skipping"; exit 0; fi
+          existing=$(gh label list -R "$REPO" --limit 500 --json name,description)
+          yq -o=json '.' labels.yml | jq -c '.[]' | while read -r l; do
+            name=$(jq -r .name <<<"$l"); color=$(jq -r .color <<<"$l"); desc=$(jq -r '.description // ""' <<<"$l")
+            have=$(jq -r --arg n "$name" '.[] | select(.name|ascii_downcase == ($n|ascii_downcase)) | .description' <<<"$existing")
+            if ! jq -e --arg n "$name" 'any(.[]; .name|ascii_downcase == ($n|ascii_downcase))' <<<"$existing" >/dev/null; then
+              gh label create "$name" -R "$REPO" --color "$color" --description "$desc" && echo "created $name"
+            elif [ -z "$have" ] && [ -n "$desc" ]; then
+              gh label edit "$name" -R "$REPO" --description "$desc" && echo "described $name"
+            fi
+          done

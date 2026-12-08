@@ -1,0 +1,100 @@
+# Canonical labels for every repository in the blowhorn-ai organization.
+# Source of truth: blowhorn-ai/.github/labels.yml. Applied to every repository by .github/workflows/sync-labels.yml.
+#
+# Axes (one label per axis where it applies):
+#   kind/*       what the item is
+#   component/*  which part of the product it touches
+#   feat/*       which product theme it advances (roadmap themes, see blowhorn ROADMAP.md)
+#   plan/*       which subscription tier it belongs to
+#   area/*       cross-cutting discipline (CI, tests, design, marketing, video, ...)
+#   os/*         operating system specific work
+#   priority/*   how urgent it is (mirrors the Priority field on the project boards)
+#   status/*     a state the project Status field cannot express on its own
+#
+# Workflow state (Now/Next/Later, In progress, Done) and size live in the GitHub
+# Project fields, not in labels.
+
+# ---- kind ----
+- {name: "kind/bug", color: "d73a4a", description: "Something is not working as expected"}
+- {name: "kind/feature", color: "0e8a16", description: "New functionality or capability"}
+- {name: "kind/enhancement", color: "a2eeef", description: "Improve existing functionality or user experience"}
+- {name: "kind/epic", color: "3e4b9e", description: "Parent issue that groups sub-issues into one deliverable or initiative"}
+- {name: "kind/child", color: "c7def8", description: "Part of an epic (prefer linking as a sub-issue)"}
+- {name: "kind/chore", color: "ededed", description: "Maintenance, dependency updates, or housekeeping"}
+- {name: "kind/documentation", color: "0075ca", description: "Improvements or additions to documentation"}
+- {name: "kind/test", color: "bfdadc", description: "Adding or improving tests"}
+- {name: "kind/refactor", color: "d4c5f9", description: "Code change without behavioral change"}
+- {name: "kind/spike", color: "fef2c0", description: "Time-boxed investigation that ends in a finding or a decision"}
+- {name: "kind/research", color: "f9d0c4", description: "Market, competitor or user research"}
+- {name: "kind/decision", color: "5319e7", description: "A decision that needs an owner and a recorded answer"}
+- {name: "kind/proposal", color: "d876e3", description: "A proposal awaiting maintainer agreement"}
+- {name: "kind/question", color: "cc317c", description: "Further information is requested"}
+
+# ---- component ----
+- {name: "component/engine", color: "1d76db", description: "The Blowhorn engine (Rust front door and the remaining Python)"}
+- {name: "component/cli", color: "0052cc", description: "The blowhorn CLI and blowhorn-axi"}
+- {name: "component/desktop", color: "5319e7", description: "The Blowhorn desktop app (Electron)"}
+- {name: "component/extension", color: "0b5394", description: "The Blowhorn Google Chrome extension"}
+- {name: "component/mcp", color: "006b75", description: "The Blowhorn MCP server, local and hosted"}
+- {name: "component/cloud", color: "0e8a16", description: "Blowhorn account services in the cloud (store, auth, entitlements)"}
+- {name: "component/website", color: "fbca04", description: "blowhorn.ai and the internal site"}
+- {name: "component/docs", color: "0075ca", description: "User documentation"}
+
+# ---- feature themes (roadmap) ----
+- {name: "feat/teams", color: "c2e0c6", description: "Roadmap theme: teams"}
+- {name: "feat/workspaces", color: "c2e0c6", description: "Roadmap theme: workspaces and multi-client"}
+- {name: "feat/activities", color: "c2e0c6", description: "Roadmap theme: activities, orders and routines"}
+- {name: "feat/platforms", color: "c2e0c6", description: "Roadmap theme: supported social platforms"}
+- {name: "feat/fleet-mgmt", color: "c2e0c6", description: "Roadmap theme: multi-computer fleet"}
+- {name: "feat/safety-risk", color: "c2e0c6", description: "Roadmap theme: safety, posture and rules of engagement"}
+- {name: "free-tool/tells", color: "bfd4f2", description: "Blowhorn Tells, the free bot-detection checker"}
+- {name: "pricing-licensing", color: "fef2c0", description: "Pricing, licensing and packaging"}
+- {name: "entitlement/permissions", color: "fef2c0", description: "Plan entitlements and permissions"}
+- {name: "permission", color: "fef2c0", description: "User and role permissions"}
+- {name: "plan/free-tier", color: "e4e669", description: "Free tier"}
+- {name: "plan/pro-tier", color: "e4e669", description: "Pro tier"}
+- {name: "plan/enterprise-tier", color: "e4e669", description: "Enterprise tier"}
+- {name: "plan/agency-tier", color: "e4e669", description: "Agency tier"}
+- {name: "roadmap", color: "ff7619", description: "On the Blowhorn Roadmap project"}
+
+# ---- cross-cutting areas ----
+- {name: "area/ci", color: "5319e7", description: "CI workflows and automation"}
+- {name: "area/devops", color: "1d76db", description: "Infrastructure, runners and hosting"}
+- {name: "area/release", color: "b60205", description: "Packaging, signing and release engineering"}
+- {name: "area/tests", color: "bfdadc", description: "Test suites and test infrastructure"}
+- {name: "area/e2e", color: "bfdadc", description: "End-to-end test lanes"}
+- {name: "area/security", color: "ee0701", description: "Security fixes, hardening and audits"}
+- {name: "area/ux", color: "f9a8d4", description: "User experience, design system and audits"}
+- {name: "area/ui", color: "f9a8d4", description: "User interface implementation"}
+- {name: "area/i18n", color: "f9a8d4", description: "Internationalization and nomenclature"}
+- {name: "area/brand", color: "ff7619", description: "Brand, cast and visual identity"}
+- {name: "area/docs", color: "0075ca", description: "Documentation guides, READMEs or references"}
+- {name: "area/marketing", color: "fbca04", description: "Marketing and go-to-market"}
+- {name: "area/video", color: "fbca04", description: "Video scripts, films and clips"}
+- {name: "area/competitive", color: "fbca04", description: "Competitive research and comparison content"}
+- {name: "area/launch", color: "fbca04", description: "Launches and directory listings"}
+- {name: "area/performance", color: "e99695", description: "Speed, size and resource use"}
+- {name: "area/diagnostics", color: "c5def5", description: "Diagnostics, support bundles and error codes"}
+
+# ---- operating systems ----
+- {name: "os/macos", color: "d4c5f9", description: "macOS specific"}
+- {name: "os/windows", color: "d4c5f9", description: "Windows specific"}
+- {name: "os/linux", color: "d4c5f9", description: "Linux specific"}
+
+# ---- priority ----
+- {name: "priority/urgent", color: "b60205", description: "P0: drop everything"}
+- {name: "priority/high", color: "d93f0b", description: "P1: this cycle"}
+- {name: "priority/medium", color: "fbca04", description: "P2: soon"}
+- {name: "priority/low", color: "c5def5", description: "P3: when there is room"}
+
+# ---- status ----
+- {name: "status/blocked", color: "e11d21", description: "Blocked on a dependency or decision"}
+- {name: "status/on-hold", color: "ededed", description: "Parked on purpose"}
+- {name: "status/needs-triage", color: "ededed", description: "New, not yet triaged"}
+- {name: "status/duplicate", color: "cfd3d7", description: "Duplicate of another issue or pull request"}
+- {name: "status/invalid", color: "e4e669", description: "Not actionable or not valid"}
+- {name: "status/wontfix", color: "ffffff", description: "Will not be implemented"}
+
+# ---- community ----
+- {name: "help wanted", color: "008672", description: "Extra attention is welcome from community contributors"}
+- {name: "good first issue", color: "7057ff", description: "Well-scoped task suitable for new contributors"}
