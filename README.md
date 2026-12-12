@@ -15,3 +15,8 @@ community health files.
 - Blowhorn itself: [blowhorn.ai](https://blowhorn.ai) and the
   [docs](https://blowhorn.ai/docs).
 - Mac download: [blowhorn.ai/download](https://blowhorn.ai/download).
+- No AI attribution: commits, pull requests and comments in this repository
+  never carry AI co-author trailers, "generated with" footers or session
+  links. [`.claude/settings.json`](.claude/settings.json) turns attribution
+  off and runs [`.claude/hooks/no-ai-attribution.sh`](.claude/hooks/no-ai-attribution.sh)
+  to block such text in Claude Code sessions.
