@@ -19,4 +19,4 @@ community health files.
   never carry AI co-author trailers, "generated with" footers or session
   links. [`.claude/settings.json`](.claude/settings.json) turns attribution
   off and runs [`.claude/hooks/no-ai-attribution.sh`](.claude/hooks/no-ai-attribution.sh)
-  to block such text in Claude Code sessions.
+  to block such text in Claude Code sessions. File contents are not checked.
