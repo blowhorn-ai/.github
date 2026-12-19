@@ -44,4 +44,4 @@ Blowhorn is a Mac app, and the profile leads to its Mac download and to blowhorn
 Blowhorn is not a service that signs in for people from its own servers, not a per-post meter and not a brand stamped on what people post (#5).
 
 A change aligns when it keeps the person signed in on their own computer, keeps their posts unbranded, keeps the profile true without numbers that go stale, uses only the locked cast in both themes, or makes it easier for a newcomer to be seen.
-A change should be resisted when it moves sign-ins or posting to a Blowhorn server, brands what people post, adds a price, count, version or claim that is not shipped, frames Tells as a trial, adds draft or unlocked art, or commits a secret.
+A change should be resisted when it moves sign-ins or posting to a Blowhorn server, brands what people post, adds a price, count or version, presents an unshipped feature as available, frames Tells as a trial, adds draft or unlocked art, or commits a secret.
